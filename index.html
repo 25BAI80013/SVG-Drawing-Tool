@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVG Drawing Tool</title>
+<style>
+  svg {
+    border: 2px solid #333;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+
+<h2>Interactive SVG Drawing Tool</h2>
+<svg id="canvas" width="800" height="500"></svg>
+<button id="clearBtn">Clear Canvas</button>
+
+<script>
+  const svg = document.getElementById('canvas');
+  const clearBtn = document.getElementById('clearBtn');
+
+  let drawing = false;
+  let path;        // current path element
+  let d = '';      // path data
+
+  // Mouse down → start drawing
+  svg.addEventListener('mousedown', (e) => {
+    drawing = true;
+    const {offsetX, offsetY} = e;
+    d = `M ${offsetX} ${offsetY}`;  // move to starting point
+    path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('stroke', 'black');
+    path.setAttribute('stroke-width', 2);
+    path.setAttribute('fill', 'none');
+    svg.appendChild(path);
+  });
+
+  // Mouse move → draw line
+  svg.addEventListener('mousemove', (e) => {
+    if (!drawing) return;
+    const {offsetX, offsetY} = e;
+    d += ` L ${offsetX} ${offsetY}`;  // line to new point
+    path.setAttribute('d', d);
+  });
+
+  // Mouse up → stop drawing
+  svg.addEventListener('mouseup', () => {
+    drawing = false;
+  });
+
+  // Optional: Mouse leave → stop drawing if mouse leaves canvas
+  svg.addEventListener('mouseleave', () => {
+    drawing = false;
+  });
+
+  // Clear button
+  clearBtn.addEventListener('click', () => {
+    svg.innerHTML = '';
+  });
+</script>
+
+</body>
+</html>
